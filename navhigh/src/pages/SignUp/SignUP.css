@@ -1,0 +1,358 @@
+/* ==========================================================================
+   GLOBAL STYLES & BASE RESET
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #020614;
+}
+
+/* ==========================================================================
+   MAIN CONTAINER & BACKGROUND EFFECTS
+   ========================================================================== */
+.signup-container {
+  min-height: 100vh;
+  width: 100%;
+  background: radial-gradient(circle at top, #081228, #020614 70%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 40px 20px;
+}
+
+/* Bottom blue glowing ambient effects */
+.signup-container::before {
+  content: "";
+  position: absolute;
+  bottom: -120px;
+  left: -10%;
+  width: 120%;
+  height: 320px;
+  background: radial-gradient(circle, rgba(0, 153, 255, 0.45) 0%, transparent 70%);
+  filter: blur(70px);
+}
+
+.signup-container::after {
+  content: "";
+  position: absolute;
+  bottom: -150px;
+  width: 100%;
+  height: 250px;
+  background: linear-gradient(to top, rgba(0, 120, 255, 0.15), transparent);
+}
+
+/* ==========================================================================
+   HEADER NAVIGATION (BACK BUTTON)
+   ========================================================================== */
+.back-btn {
+  position: absolute;
+  top: 30px;
+  left: 35px;
+  background: transparent;
+  border: none;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.back-btn:hover {
+  color: #18b8ff;
+  transform: translateX(-4px);
+}
+
+/* ==========================================================================
+   CARD STRUCTURE & LAYOUT
+   ========================================================================== */
+.signup-card {
+  width: 100%;
+  max-width: 690px;
+  z-index: 5;
+}
+
+.signup-form {
+  width: 100%;
+}
+
+/* ==========================================================================
+   BRANDING & LOGO
+   ========================================================================== */
+.logo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.logo-placeholder {
+  width: 55px;
+  height: 55px;
+  background: linear-gradient(180deg, #26c8ff, #215dff);
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-weight: bold;
+  margin-right: 12px;
+  position: relative;
+}
+
+.logo-m {
+  font-size: 22px;
+}
+
+.logo-arrow {
+  position: absolute;
+  top: 2px;
+  right: 5px;
+  font-size: 16px;
+}
+
+.brand-name {
+  color: white;
+  font-size: 44px;
+  font-weight: 700;
+}
+
+.brand-name span {
+  color: #1fa6ff;
+}
+
+/* ==========================================================================
+   TYPOGRAPHY & HEADINGS
+   ========================================================================== */
+.signup-heading {
+  text-align: center;
+  color: white;
+  font-size: 50px;
+  font-weight: bold;
+}
+
+.signup-heading span {
+  color: #169eff;
+}
+
+.signup-subheading {
+  color: #b5b5b5;
+  text-align: center;
+  margin-top: 10px;
+  margin-bottom: 35px;
+  font-size: 19px;
+}
+
+/* ==========================================================================
+   FORM INPUT FIELDS
+   ========================================================================== */
+.input-group {
+  display: flex;
+  align-items: center;
+  border: 2px solid #008cff;
+  border-radius: 14px;
+  height: 62px;
+  margin-bottom: 18px;
+  padding: 0 18px;
+  background: rgba(255, 255, 255, 0.01);
+}
+
+.input-group:hover {
+  border-color: #25c7ff;
+}
+
+.input-icon {
+  color: #1aa7ff;
+  font-size: 22px;
+}
+
+.input-group input {
+  flex: 1;
+  margin-left: 15px;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  font-size: 18px;
+}
+
+.input-group input::placeholder {
+  color: #8f8f8f;
+}
+
+/* Password visibility visibility toggle button */
+.toggle-password {
+  border: none;
+  background: transparent;
+  color: #1ba8ff;
+  cursor: pointer;
+  font-size: 22px;
+}
+
+/* ==========================================================================
+   DYNAMIC BIRTHDAY DROPDOWNS
+   ========================================================================== */
+.birthday-section {
+  margin-bottom: 18px;
+}
+
+.birthday-label {
+  display: flex;
+  align-items: center;
+  color: white;
+  margin-bottom: 12px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.help-icon {
+  margin-left: 8px;
+  color: #9c9c9c;
+}
+
+.birthday-dropdowns {
+  display: flex;
+  gap: 15px;
+}
+
+.birthday-dropdowns select {
+  flex: 1;
+  height: 58px;
+  border-radius: 12px;
+  border: 2px solid #008cff;
+  background: #020614; 
+  color: white;
+  padding: 0 15px;
+  font-size: 17px;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.3s;
+  
+  /* Custom modern vector arrow dropdown styling overrides */
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231aa7ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+  background-size: 16px;
+}
+
+.birthday-dropdowns select:hover,
+.birthday-dropdowns select:focus {
+  border-color: #25c7ff;
+}
+
+/* Styling selection choices panel options */
+.birthday-dropdowns option {
+  background: #071021;
+  color: white;
+  padding: 12px;
+}
+
+/* Color rule ensures placeholder values are muted gray prior to selection */
+.birthday-dropdowns select:invalid,
+.birthday-dropdowns select[value=""] {
+  color: #8f8f8f;
+}
+
+/* ==========================================================================
+   LEGAL & FOOTER TEXT
+   ========================================================================== */
+.legal-text {
+  margin: 22px 0;
+}
+
+.legal-text p {
+  color: #b0b0b0;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 10px;
+}
+
+.legal-text a {
+  color: #18b6ff;
+  text-decoration: none;
+}
+
+.legal-text a:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   BUTTONS (SUBMIT & REDIRECT)
+   ========================================================================== */
+.submit-btn {
+  width: 100%;
+  height: 58px;
+  border: none;
+  border-radius: 14px;
+  font-size: 21px;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+  background: linear-gradient(to right, #264dff, #1bc8ff);
+  transition: 0.3s;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 25px rgba(0, 180, 255, 0.45);
+}
+
+.login-redirect-btn {
+  width: 100%;
+  height: 58px;
+  margin-top: 18px;
+  border-radius: 14px;
+  border: 2px solid #008cff;
+  background: transparent;
+  color: #19b3ff;
+  font-size: 19px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-redirect-btn:hover {
+  background: rgba(0, 150, 255, 0.08);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (TABLETS & PHONES)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .signup-heading {
+    font-size: 34px;
+  }
+
+  .brand-name {
+    font-size: 32px;
+  }
+
+  .birthday-dropdowns {
+    flex-direction: column;
+  }
+
+  .signup-subheading {
+    font-size: 16px;
+  }
+
+  .input-group {
+    height: 55px;
+  }
+
+  .submit-btn,
+  .login-redirect-btn {
+    height: 55px;
+    font-size: 18px;
+  }
+
+  .back-btn {
+    top: 20px;
+    left: 20px;
+  }
+}

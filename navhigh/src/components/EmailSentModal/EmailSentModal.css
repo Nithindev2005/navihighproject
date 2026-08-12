@@ -1,0 +1,158 @@
+:root {
+  --modal-bg: #030611;
+  --border-glow: #0056ff;
+  --btn-gradient-start: #0046ff;
+  --btn-gradient-end: #00a0ff;
+  --text-white: #ffffff;
+  --text-body: #c9ced6;
+  --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+}
+
+/* Fullscreen Dark Blur Backdrop */
+.email-sent-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background-color: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(4px);
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  z-index: 999999 !important; /* High Z-Index ensures overlay floats above all pages */
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Modal Box Container */
+.email-sent-card {
+  background-color: var(--modal-bg);
+  border: 1.5px solid var(--border-glow);
+  border-radius: 20px;
+  width: 100%;
+  max-width: 500px;
+  padding: 36px 32px 32px 32px;
+  position: relative;
+  color: var(--text-white);
+  font-family: var(--font-stack);
+  box-shadow: 0 0 35px rgba(0, 86, 255, 0.35);
+  box-sizing: border-box;
+  animation: modalFadeIn 0.2s ease-out forwards;
+}
+
+/* Entry Animation */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Close Icon Button */
+.email-sent-close-btn {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: transparent;
+  border: none;
+  color: var(--text-white);
+  font-size: 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+  padding: 0;
+}
+
+.email-sent-close-btn:hover {
+  opacity: 1;
+}
+
+/* Typography */
+.email-sent-title {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+  letter-spacing: -0.5px;
+  margin: 0 0 16px 0;
+  color: var(--text-white);
+  text-align: left;
+}
+
+.email-sent-description {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  color: var(--text-body);
+  margin: 0 0 32px 0;
+  text-align: left;
+  max-width: 420px;
+}
+
+.email-highlight {
+  color: var(--text-white);
+  font-weight: 500;
+}
+
+/* Action Button */
+.email-sent-ok-btn {
+  width: 100%;
+  height: 52px;
+  background: linear-gradient(90deg, var(--btn-gradient-start) 0%, var(--btn-gradient-end) 100%);
+  color: var(--text-white);
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: filter 0.2s ease, transform 0.1s ease;
+}
+
+.email-sent-ok-btn:hover {
+  filter: brightness(1.1);
+}
+
+.email-sent-ok-btn:active {
+  transform: scale(0.99);
+}
+
+/* Responsive Styles */
+@media (max-width: 540px) {
+  .email-sent-card {
+    padding: 28px 20px 24px 20px;
+    border-radius: 16px;
+  }
+
+  .email-sent-close-btn {
+    top: 20px;
+    right: 20px;
+    font-size: 20px;
+  }
+
+  .email-sent-title {
+    font-size: 26px;
+    line-height: 32px;
+    margin-bottom: 12px;
+  }
+
+  .email-sent-description {
+    font-size: 14px;
+    line-height: 20px;
+    margin-bottom: 24px;
+  }
+
+  .email-sent-ok-btn {
+    height: 48px;
+    font-size: 15px;
+  }
+}

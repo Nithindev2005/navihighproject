@@ -1,0 +1,449 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+    background:#020617;
+    overflow-x:hidden;
+}
+
+.follow-page{
+    display:flex;
+    min-height:100vh;
+    background:linear-gradient(180deg,#020617,#030712,#020617);
+    color:#fff;
+    position:relative;
+    overflow:hidden;
+}
+
+/* ================= Background Glow ================= */
+
+.background-glow{
+    position:absolute;
+    width:650px;
+    height:650px;
+    background:radial-gradient(circle,#008cff55 0%,transparent 70%);
+    left:50%;
+    top:45%;
+    transform:translate(-50%,-50%);
+    filter:blur(90px);
+    z-index:0;
+}
+
+/* ================= Sidebar ================= */
+
+.sidebar{
+    width:260px;
+    min-width:260px;
+    height:100vh;
+    position:fixed;
+    left:0;
+    top:0;
+    padding:35px 25px;
+    background:rgba(10,15,30,.65);
+    backdrop-filter:blur(24px);
+    border-right:1px solid rgba(0,160,255,.15);
+    box-shadow:0 0 30px rgba(0,150,255,.12);
+    z-index:20;
+}
+
+.logo-area{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:22px;
+    font-weight:700;
+    margin-bottom:55px;
+}
+
+.logo-circle{
+    width:16px;
+    height:16px;
+    border-radius:50%;
+    background:#00d9ff;
+    box-shadow:0 0 18px #00d9ff;
+}
+
+.menu{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.menu-item{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:14px 16px;
+    border-radius:14px;
+    cursor:pointer;
+    color:#cbd5e1;
+    transition:.3s;
+}
+
+.menu-item:hover{
+    background:rgba(255,255,255,.06);
+    transform:translateX(4px);
+}
+
+.menu-item.active{
+    background:rgba(0,180,255,.15);
+    color:#00d9ff;
+    box-shadow:0 0 18px rgba(0,180,255,.15);
+}
+
+.divider{
+    width:100%;
+    height:1px;
+    background:rgba(255,255,255,.08);
+    margin:15px 0;
+}
+
+/* ================= Main ================= */
+
+.main-content{
+    flex:1;
+    margin-left:260px;
+    padding:60px 40px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    position:relative;
+    z-index:2;
+}
+
+/* ================= Illustration ================= */
+
+.illustration{
+    width:160px;
+    height:120px;
+    position:relative;
+    margin-bottom:25px;
+}
+
+.blob{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(2px);
+    animation:float 6s infinite ease-in-out;
+}
+
+.blob1{
+    width:70px;
+    height:70px;
+    background:#00d9ff;
+    left:15px;
+    top:18px;
+}
+
+.blob2{
+    width:55px;
+    height:55px;
+    background:#3b00ff;
+    right:18px;
+    top:0;
+}
+
+.blob3{
+    width:60px;
+    height:60px;
+    background:#ff3cf7;
+    bottom:0;
+    left:60px;
+}
+
+.blob4{
+    width:45px;
+    height:45px;
+    background:#4fd1ff;
+    right:5px;
+    bottom:12px;
+}
+
+@keyframes float{
+
+0%,100%{
+transform:translateY(0px);
+}
+
+50%{
+transform:translateY(-10px);
+}
+
+}
+
+/* ================= Heading ================= */
+
+.title{
+    text-align:center;
+    font-size:42px;
+    font-weight:700;
+    line-height:1.3;
+    max-width:720px;
+    margin-bottom:40px;
+}
+
+/* ================= Search ================= */
+
+.search-box{
+    width:740px;
+    max-width:100%;
+    height:60px;
+    border-radius:999px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:0 24px;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);
+    backdrop-filter:blur(18px);
+    margin-bottom:35px;
+    transition:.3s;
+}
+
+.search-box:focus-within{
+    border-color:#00d9ff;
+    box-shadow:0 0 25px rgba(0,217,255,.25);
+}
+
+.search-box svg{
+    color:#94a3b8;
+}
+
+.search-box input{
+    width:100%;
+    background:transparent;
+    border:none;
+    outline:none;
+    color:#fff;
+    font-size:16px;
+}
+
+.search-box input::placeholder{
+    color:#94a3b8;
+}
+
+/* ================= Cards ================= */
+
+.users-list{
+    width:740px;
+    max-width:100%;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.user-card{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px;
+    border-radius:20px;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.05);
+    backdrop-filter:blur(18px);
+    transition:.3s;
+    animation:fadeUp .6s ease forwards;
+    opacity:0;
+}
+
+.user-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 30px rgba(0,140,255,.15);
+}
+
+.user-left{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+.avatar{
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.user-info{
+    display:flex;
+    flex-direction:column;
+}
+
+.username-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.username-row h3{
+    font-size:18px;
+    font-weight:700;
+}
+
+.verified{
+    color:#1d9bf0;
+    fill:#1d9bf0;
+}
+
+.fullname{
+    color:#e2e8f0;
+    margin-top:3px;
+    font-size:14px;
+}
+
+.subtitle{
+    color:#94a3b8;
+    margin-top:4px;
+    font-size:13px;
+}
+
+/* ================= Checkbox ================= */
+
+.select-btn{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    border:2px solid #64748b;
+    background:transparent;
+    color:#00d9ff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.select-btn.selected{
+    border-color:#00d9ff;
+    background:rgba(0,217,255,.12);
+    box-shadow:0 0 18px rgba(0,217,255,.18);
+}
+
+.select-btn:hover{
+    transform:scale(1.08);
+}
+
+/* ================= Follow Button ================= */
+
+.follow-btn{
+    width:740px;
+    max-width:100%;
+    height:60px;
+    border:none;
+    border-radius:18px;
+    margin-top:35px;
+    background:linear-gradient(90deg,#008cff,#3b00ff);
+    color:#fff;
+    font-size:20px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.follow-btn:hover{
+    transform:scale(1.02);
+    box-shadow:0 0 40px rgba(0,140,255,.45);
+}
+
+.follow-btn:active{
+    transform:scale(.98);
+}
+
+/* ================= Animations ================= */
+
+@keyframes fadeUp{
+
+from{
+opacity:0;
+transform:translateY(20px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+/* ================= Responsive ================= */
+
+@media(max-width:992px){
+
+.sidebar{
+width:90px;
+min-width:90px;
+padding:30px 15px;
+}
+
+.logo-area span,
+.menu-item span{
+display:none;
+}
+
+.main-content{
+margin-left:90px;
+padding:40px 20px;
+}
+
+.title{
+font-size:34px;
+}
+
+}
+
+@media(max-width:768px){
+
+.follow-page{
+flex-direction:column;
+}
+
+.sidebar{
+position:relative;
+width:100%;
+height:auto;
+display:flex;
+justify-content:center;
+padding:20px;
+}
+
+.menu{
+flex-direction:row;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.divider{
+display:none;
+}
+
+.main-content{
+margin-left:0;
+padding:30px 18px;
+}
+
+.title{
+font-size:28px;
+}
+
+.search-box,
+.users-list,
+.follow-btn{
+width:100%;
+}
+
+.user-card{
+padding:16px;
+}
+
+.username-row h3{
+font-size:16px;
+}
+
+}

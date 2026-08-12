@@ -1,0 +1,250 @@
+:root {
+  --bg-color: #030611;
+  --primary-blue: #0052ff;
+  --secondary-blue: #00b2ff;
+  --email-color: #2589ff;
+  --desc-color: #a0a7b5;
+  --placeholder-color: #525866;
+  --white: #ffffff;
+  --input-bg: #040816;
+  --border-color: rgba(29, 78, 216, 0.35);
+  --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--font-stack);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: var(--bg-color);
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+.otp-wrapper {
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-color);
+}
+
+/* Background Glowing Wave */
+.background-wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 300px;
+  background: radial-gradient(100% 100% at 50% 100%, rgba(0, 82, 255, 0.22) 0%, rgba(0, 178, 255, 0.1) 50%, rgba(3, 6, 17, 0) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Top Back Button */
+.top-back-btn {
+  position: absolute;
+  top: 40px;
+  left: 48px;
+  background: none;
+  border: none;
+  color: var(--white);
+  font-size: 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s ease;
+  z-index: 10;
+  padding: 0;
+}
+
+.top-back-btn:hover {
+  opacity: 0.8;
+}
+
+/* Main Form Container - Figma standard size (500px max-width) */
+.otp-content-area {
+  width: 100%;
+  max-width: 500px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Left-aligned as shown in design */
+}
+
+.otp-content-area h1 {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+  letter-spacing: -0.5px;
+  color: var(--white);
+  text-align: left;
+  margin-bottom: 12px;
+}
+
+.sub-header {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 22px;
+  color: var(--desc-color);
+  text-align: left;
+  margin-bottom: 32px;
+  width: 100%;
+}
+
+.email-link {
+  color: var(--email-color);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+form {
+  width: 100%;
+}
+
+/* Input Container */
+.single-input-container {
+  position: relative;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.single-input-container .input-icon {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--email-color);
+  font-size: 20px;
+}
+
+.single-input-container input {
+  width: 100%;
+  height: 54px;
+  background: var(--input-bg);
+  border: 1.5px solid var(--border-color);
+  border-radius: 12px;
+  padding-left: 50px;
+  padding-right: 18px;
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 500;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.single-input-container input:focus {
+  border-color: var(--secondary-blue);
+  box-shadow: 0 0 12px rgba(0, 178, 255, 0.25);
+}
+
+.single-input-container input::placeholder {
+  font-size: 15px;
+  color: var(--placeholder-color);
+}
+
+/* Primary Gradient Button */
+.main-continue-btn {
+  width: 100%;
+  height: 52px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  background: linear-gradient(90deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+  border: none;
+  color: var(--white);
+  cursor: pointer;
+  transition: filter 0.2s ease;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.main-continue-btn:hover {
+  filter: brightness(1.1);
+}
+
+.bottom-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Outline Button */
+.wide-outline-btn {
+  width: 100%;
+  height: 52px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  border: 1.5px solid var(--border-color);
+  background: transparent;
+  color: var(--white);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.wide-outline-btn:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Bottom Centered Link */
+.simple-link-btn {
+  background: none;
+  border: none;
+  color: var(--email-color);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+  text-decoration: none;
+}
+
+.simple-link-btn:hover {
+  opacity: 0.85;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 600px) {
+  .top-back-btn {
+    top: 24px;
+    left: 20px;
+  }
+
+  .otp-content-area h1 {
+    font-size: 26px;
+    line-height: 34px;
+  }
+
+  .sub-header {
+    font-size: 14px;
+    line-height: 20px;
+    margin-bottom: 24px;
+  }
+
+  .single-input-container input {
+    height: 48px;
+    font-size: 15px;
+  }
+
+  .main-continue-btn, 
+  .wide-outline-btn {
+    height: 48px;
+    font-size: 15px;
+  }
+}

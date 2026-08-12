@@ -1,0 +1,177 @@
+/* Screen Overlay */
+.find-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999;
+  padding: 16px;
+  animation: fade 0.2s ease-out;
+  box-sizing: border-box;
+}
+
+/* Modal Box - Scaled down from 610px to exact design standard (~480px) */
+.find-modal {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  background: #030611;
+  border: 1.5px solid #0056ff;
+  border-radius: 22px;
+  padding: 24px 28px 32px 28px;
+  box-shadow: 
+    0 0 0 1px rgba(0, 86, 255, 0.2),
+    0 0 35px rgba(0, 86, 255, 0.35);
+  box-sizing: border-box;
+  animation: modalScale 0.2s ease-out;
+}
+
+/* Header Action Icons */
+.find-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.find-icon {
+  background: none;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+
+.find-icon:hover {
+  opacity: 1;
+}
+
+/* Typography Adjustments */
+.find-modal h2 {
+  margin: 0 0 6px 0;
+  color: #ffffff;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 38px;
+  letter-spacing: -0.5px;
+}
+
+.find-modal p {
+  margin: 0 0 24px 0;
+  color: #a0a7b5;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+/* Input Field */
+.find-input {
+  height: 52px;
+  background: #050a1e;
+  border: 1.5px solid rgba(0, 86, 255, 0.4);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  margin-bottom: 24px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+}
+
+.find-input:focus-within {
+  border-color: #00a0ff;
+  box-shadow: 0 0 12px rgba(0, 160, 255, 0.25);
+}
+
+.user-icon {
+  color: #2d7eff;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.find-input input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-size: 15px;
+  width: 100%;
+}
+
+.find-input input::placeholder {
+  color: #525866;
+  font-size: 15px;
+}
+
+/* Continue Button */
+.find-btn {
+  width: 100%;
+  height: 52px;
+  border: none;
+  border-radius: 12px;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  background: linear-gradient(90deg, #0046ff 0%, #00a0ff 100%);
+  transition: filter 0.2s ease, transform 0.1s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.find-btn:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 0 20px rgba(0, 160, 255, 0.4);
+}
+
+.find-btn:active {
+  transform: scale(0.99);
+}
+
+/* Animations */
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalScale {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 500px) {
+  .find-modal {
+    padding: 20px 20px 24px 20px;
+    border-radius: 18px;
+  }
+
+  .find-modal h2 {
+    font-size: 24px;
+    line-height: 30px;
+  }
+
+  .find-modal p {
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+
+  .find-input, .find-btn {
+    height: 48px;
+  }
+}

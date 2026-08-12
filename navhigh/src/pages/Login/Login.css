@@ -1,0 +1,518 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* -------------------------------------------
+   PAGE LAYOUT & BACKGROUND
+------------------------------------------- */
+.login-page {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #02040b;
+  overflow: hidden;
+  padding: 16px;
+  user-select: none;
+}
+
+/* LAYER 1: RADIAL GRADIENT & VIGNETTE */
+.bg-layer-radial {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+    ellipse 75% 55% at 50% 42%,
+    #081738 0%,
+    #040a1b 45%,
+    #02040b 80%,
+    #010206 100%
+  );
+}
+
+.bg-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  box-shadow: inset 0 0 180px rgba(0, 0, 0, 0.95);
+  pointer-events: none;
+}
+
+/* LAYER 2: CENTER GLOW & CYAN FLARE */
+.bg-center-glow {
+  position: absolute;
+  top: 42%;
+  left: 30%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(0, 90, 240, 0.2) 0%,
+    rgba(0, 50, 180, 0.08) 45%,
+    transparent 70%
+  );
+  filter: blur(90px);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.bg-hotspot-flare {
+  position: absolute;
+  top: 45%;
+  left: 30%;
+  transform: translate(-50%, -50%);
+  width: 260px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(0, 220, 255, 0.4);
+  filter: blur(28px);
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* LAYER 3: AUDIO WAVEFORM ON LEFT SECTION */
+.left-waveform-container {
+  position: absolute;
+  top: 44%;
+  left: 30%;
+  transform: translate(-50%, -50%);
+  width: 45vw;
+  max-width: 650px;
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  z-index: 5;
+  opacity: 0.5;
+  pointer-events: none;
+  filter: drop-shadow(0 0 10px rgba(0, 225, 255, 0.75));
+}
+
+.waveform-glow-line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 225, 255, 0.15) 20%,
+    rgba(0, 225, 255, 0.5) 50%,
+    rgba(0, 225, 255, 0.15) 80%,
+    transparent 100%
+  );
+  transform: translateY(-50%);
+  filter: blur(1.5px);
+  z-index: 1;
+}
+
+.waveform-bar {
+  flex: 1;
+  max-width: 2px;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 229, 255, 0) 0%,
+    rgba(0, 229, 255, 0.9) 30%,
+    rgba(0, 110, 255, 0.95) 70%,
+    rgba(0, 229, 255, 0) 100%
+  );
+  border-radius: 1px;
+  animation: pulseBar 1.6s ease-in-out infinite alternate;
+  position: relative;
+  z-index: 2;
+}
+
+/* LAYER 4: FLOATING PARTICLES */
+.particles-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background-color: #00e5ff;
+  box-shadow: 0 0 6px #00e5ff, 0 0 12px rgba(0, 229, 255, 0.6);
+  animation: floatParticle 5s ease-in-out infinite alternate;
+}
+
+/* LAYER 5: 3D DOTTED CANVAS TERRAIN (BOTTOM) */
+.bottom-mesh-container {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 42vh;
+  z-index: 7;
+  pointer-events: auto;
+  overflow: hidden;
+}
+
+.wave-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* -------------------------------------------
+   MAIN CONTAINER
+------------------------------------------- */
+.login-container {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+}
+
+/* -------------------------------------------
+   LEFT SECTION (BRANDING & LOGO)
+------------------------------------------- */
+.left-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.logo-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.left-section .logo {
+  width: 190px;
+  height: auto;
+  margin-bottom: 12px;
+  filter: drop-shadow(0 0 24px rgba(0, 190, 255, 0.7))
+          drop-shadow(0 0 8px rgba(0, 235, 255, 0.85));
+  animation: logoFloat 3.5s ease-in-out infinite alternate;
+}
+
+.logo-base-flare {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 235, 255, 1) 0%,
+    rgba(0, 160, 255, 0.6) 45%,
+    transparent 80%
+  );
+  filter: blur(7px);
+  box-shadow: 0 0 18px rgba(0, 235, 255, 0.9);
+  pointer-events: none;
+}
+
+.left-section h1 {
+  font-size: 2.6rem;
+  font-weight: 700;
+  letter-spacing: -1px;
+  margin-bottom: 8px;
+  display: flex;
+  gap: 2px;
+}
+
+.left-section h1 .white {
+  color: #ffffff;
+}
+
+.left-section h1 .blue {
+  background: linear-gradient(135deg, #00d4ff 0%, #0072ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 12px rgba(0, 212, 255, 0.5));
+}
+
+.left-section p {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+}
+
+.subtitle-cyan {
+  color: #00d4ff;
+  font-weight: 500;
+  text-shadow: 0 0 10px rgba(0, 212, 255, 0.4);
+}
+
+/* -------------------------------------------
+   RIGHT SECTION (FORM CONTROLS)
+------------------------------------------- */
+.right-section {
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+}
+
+form {
+  width: 100%;
+}
+
+/* Input Fields */
+.input-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 44px;
+  background: rgba(10, 17, 34, 0.6);
+  border: 1px solid #132c4a;
+  border-radius: 8px;
+  padding: 0 14px;
+  margin-bottom: 14px;
+  transition: all 0.3s ease;
+}
+
+.input-box:focus-within {
+  border-color: #00bcff;
+  box-shadow: 0 0 12px rgba(0, 188, 255, 0.25);
+}
+
+/* Icons inside inputs */
+.input-box .input-icon,
+.input-box svg:first-of-type {
+  color: #386194;
+  font-size: 15px;
+  flex-shrink: 0;
+  transition: color 0.3s ease;
+}
+
+.input-box:focus-within .input-icon,
+.input-box:focus-within svg:first-of-type {
+  color: #00bcff;
+}
+
+/* Compact Input Styling */
+.input-box input {
+  flex: 1;
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 400;
+  padding: 8px 10px;
+  line-height: 1.4;
+}
+
+.input-box input::placeholder {
+  color: #5d7593;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* Eye Icon specifics */
+.input-box .eye {
+  color: #386194;
+  font-size: 15px;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.input-box .eye:hover {
+  color: #00bcff;
+}
+
+/* Buttons */
+.login-btn {
+  width: 100%;
+  height: 48px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #1747ff 0%, #18b8ff 100%);
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 8px;
+}
+
+.login-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 20px rgba(0, 170, 255, 0.4);
+}
+
+.login-btn:active {
+  transform: scale(0.99);
+}
+
+/* Forgot Password Link */
+.forgot-password {
+  width: auto;
+  margin: 14px auto 18px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #00bcff;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  display: block;
+  transition: color 0.3s ease;
+}
+
+.forgot-password:hover {
+  color: #33b5ff;
+  text-decoration: underline;
+}
+
+/* OR Divider */
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 16px 0;
+  color: #5d7593;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+.divider span {
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.divider span:first-of-type {
+  margin-right: 12px;
+}
+
+.divider span:last-of-type {
+  margin-left: 12px;
+}
+
+/* Google Sign-In Button */
+.google-btn {
+  width: 100%;
+  height: 46px;
+  background: rgba(10, 17, 34, 0.4);
+  border: 1px solid #132c4a;
+  border-radius: 10px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.google-btn:hover {
+  background: rgba(19, 44, 74, 0.4);
+  border-color: #00bcff;
+}
+
+.google-btn img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+/* Create Account Button */
+.create-btn {
+  width: 100%;
+  height: 46px;
+  background: transparent;
+  border: 1px solid #132c4a;
+  border-radius: 10px;
+  color: #00bcff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: all 0.2s ease;
+}
+
+.create-btn:hover {
+  border-color: #00bcff;
+  background: rgba(0, 188, 255, 0.06);
+}
+
+/* -------------------------------------------
+   KEYFRAME ANIMATIONS
+------------------------------------------- */
+@keyframes logoFloat {
+  0% {
+    transform: translateY(0px) scale(1);
+  }
+  100% {
+    transform: translateY(-6px) scale(1.015);
+  }
+}
+
+@keyframes pulseBar {
+  0% {
+    transform: scaleY(0.7);
+    opacity: 0.45;
+  }
+  100% {
+    transform: scaleY(1.25);
+    opacity: 1;
+  }
+}
+
+@keyframes floatParticle {
+  0% {
+    transform: translateY(0px) translateX(0px);
+  }
+  50% {
+    transform: translateY(-18px) translateX(6px);
+  }
+  100% {
+    transform: translateY(-35px) translateX(-5px);
+  }
+}
+
+/* -------------------------------------------
+   RESPONSIVE DESIGN
+------------------------------------------- */
+@media (max-width: 850px) {
+  .login-container {
+    flex-direction: column;
+    gap: 36px;
+    max-width: 380px;
+  }
+  
+  .left-section h1 {
+    font-size: 2.1rem;
+  }
+
+  .left-waveform-container {
+    left: 50%;
+    width: 90vw;
+  }
+}
